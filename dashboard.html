@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Driftline</title>
+<meta name="description" content="Log your day's flow, drift, and snag moments and watch the river fill in.">
+<meta name="theme-color" content="#0A1614">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="page-loader">
+  <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="24" stroke="var(--c-wake)" stroke-width="3" stroke-linecap="round"/></svg>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M3 16c4-6 8 6 12 0s8-6 12 0" stroke="var(--c-wake)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Driftline
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" data-transition>Home</a>
+      <a href="dashboard.html" class="active" data-transition>Dashboard</a>
+      <a href="analytics.html" data-transition>Analytics</a>
+      <a href="about.html" data-transition>About</a>
+      <a href="settings.html" data-transition>Settings</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-icon" data-action="toggle-theme" title="Toggle theme"><span data-theme-icon>☀</span></button>
+      <button class="btn-icon" data-action="open-palette" title="Command palette (⌘K)">⌘</button>
+      <button class="btn-icon nav-toggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="active" data-transition>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Overview
+      </a>
+      <a href="analytics.html" data-transition>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19h16M4 15l4-5 4 3 4-7 4 5"/></svg>
+        Analytics
+      </a>
+      <a href="settings.html" data-transition>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 01-4 0v-.09a1.7 1.7 0 00-1-1.55 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.55-1H3a2 2 0 010-4h.09a1.7 1.7 0 001.55-1 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34H9a1.7 1.7 0 001-1.55V3a2 2 0 014 0v.09a1.7 1.7 0 001 1.55 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87V9a1.7 1.7 0 001.55 1H21a2 2 0 010 4h-.09a1.7 1.7 0 00-1.55 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="card card-glass" style="margin-top:auto;">
+      <span class="eyebrow">Keyboard</span>
+      <p style="font-size: var(--fs-xs); color:var(--c-foam-dim); margin-top: var(--sp-3); line-height:1.7;">
+        <span class="mono">⌘K</span> command palette<br>
+        <span class="mono">G</span> then <span class="mono">O/A/S/H</span> navigate<br>
+        <span class="mono">T</span> toggle theme
+      </p>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="page-head" data-reveal>
+      <div>
+        <span class="eyebrow">Last 7 days</span>
+        <h1>Your current, this week.</h1>
+      </div>
+      <button class="btn btn-ghost" data-action="open-palette">Quick actions <span class="mono">⌘K</span></button>
+    </div>
+
+    <div class="stat-row" id="stat-grid" data-reveal="stagger">
+      <div class="card stat-card">
+        <span class="eyebrow">Flow ratio</span>
+        <div class="stat-num" id="stat-flow-ratio">—</div>
+        <div class="stat-delta up">of logged time</div>
+      </div>
+      <div class="card stat-card">
+        <span class="eyebrow">Hours logged</span>
+        <div class="stat-num" id="stat-total-min">—</div>
+        <div class="stat-delta up">this week</div>
+      </div>
+      <div class="card stat-card">
+        <span class="eyebrow">Current streak</span>
+        <div class="stat-num" id="stat-streak">—</div>
+        <div class="stat-delta up">days in a row</div>
+      </div>
+      <div class="card stat-card">
+        <span class="eyebrow">Moments</span>
+        <div class="stat-num" id="stat-count">—</div>
+        <div class="stat-delta up">entries logged</div>
+      </div>
+    </div>
+
+    <div class="dash-cols">
+      <div style="display:flex; flex-direction:column; gap: var(--sp-5);">
+        <div class="card" data-reveal>
+          <h3 style="margin-bottom: var(--sp-4);">Log a moment</h3>
+          <form id="quick-entry-form" class="quick-entry">
+            <div class="state-picker">
+              <button type="button" class="state-chip active" data-state="flow">Flow</button>
+              <button type="button" class="state-chip" data-state="drift">Drift</button>
+              <button type="button" class="state-chip" data-state="snag">Snag</button>
+            </div>
+            <div class="field-row">
+              <input class="field" name="label" type="text" placeholder="What were you doing?" maxlength="80" required>
+              <input class="field" name="minutes" type="number" placeholder="Minutes" min="1" max="600" value="25" style="max-width:120px;">
+            </div>
+            <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Add to the river</button>
+          </form>
+        </div>
+
+        <div class="card" data-reveal>
+          <div class="flex-between" style="margin-bottom: var(--sp-4);">
+            <h3>The river</h3>
+            <a href="analytics.html" class="mono" style="font-size: var(--fs-xs); color: var(--c-foam-dim);" data-transition>View all →</a>
+          </div>
+          <div class="river" id="river-list"></div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap: var(--sp-5);">
+        <div class="card" data-reveal>
+          <h3 style="margin-bottom: var(--sp-4);">Achievements</h3>
+          <div class="badge-grid" id="achv-grid"></div>
+        </div>
+        <div class="card card-glass" data-reveal>
+          <span class="eyebrow">Tip</span>
+          <p style="font-size: var(--fs-sm); color: var(--c-foam-dim); margin-top: var(--sp-3); line-height:1.6;">
+            Drag entries in the river to reorder how you review them — it's your log, arrange it your way. Nothing here syncs anywhere; everything stays in this browser.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

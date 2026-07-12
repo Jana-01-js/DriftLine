@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Driftline</title>
+<meta name="description" content="Why Driftline uses a river instead of a streak, and what a flow, drift, and snag actually mean.">
+<meta name="theme-color" content="#0A1614">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="page-loader">
+  <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="24" stroke="var(--c-wake)" stroke-width="3" stroke-linecap="round"/></svg>
+</div>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M3 16c4-6 8 6 12 0s8-6 12 0" stroke="var(--c-wake)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Driftline
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" data-transition>Home</a>
+      <a href="dashboard.html" data-transition>Dashboard</a>
+      <a href="analytics.html" data-transition>Analytics</a>
+      <a href="about.html" class="active" data-transition>About</a>
+      <a href="settings.html" data-transition>Settings</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-icon" data-action="toggle-theme" title="Toggle theme"><span data-theme-icon>☀</span></button>
+      <button class="btn-icon" data-action="open-palette" title="Command palette (⌘K)">⌘</button>
+      <a href="dashboard.html" class="btn btn-primary" data-transition><span class="full">Open dashboard</span><span>→</span></a>
+      <button class="btn-icon nav-toggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section style="padding-top: var(--sp-8);">
+    <div class="wrap" style="max-width: 780px;">
+      <span class="eyebrow">The idea</span>
+      <h1 style="font-size: var(--fs-3xl); margin-top: var(--sp-4);">Why a river, not a streak.</h1>
+      <p class="lede" style="max-width: 60ch; margin-top: var(--sp-5); font-size: var(--fs-lg);">Most productivity tools treat every day as a scoreboard: green squares, red squares, a streak you're terrified to break. Attention doesn't actually work that way — it moves, pools, and doubles back, more like water finding a path than a task getting checked off.</p>
+
+      <div class="mt-6" data-reveal>
+        <h2 style="font-size: var(--fs-xl); margin-bottom: var(--sp-3);">Three states, not a score</h2>
+        <p style="color: var(--c-foam-dim); max-width: 62ch;">Driftline only asks you to name what already happened: were you in <strong style="color:var(--c-flow)">flow</strong>, letting a current carry you; were you <strong style="color:var(--c-drift)">drifting</strong>, neutrally wandering; or did something <strong style="color:var(--c-snag)">snag</strong> you, an interruption worth noticing? None of these are wrong. Naming them is the whole point.</p>
+      </div>
+
+      <div class="mt-6" data-reveal>
+        <h2 style="font-size: var(--fs-xl); margin-bottom: var(--sp-3);">Local-first, on purpose</h2>
+        <p style="color: var(--c-foam-dim); max-width: 62ch;">There's no account, no sign-in, no server. Every entry lives in your browser's storage. That's a real trade-off — clear your browser data and it's gone unless you've exported it — but it means nobody sees your log except you, ever.</p>
+      </div>
+
+      <div class="mt-6" data-reveal>
+        <h2 style="font-size: var(--fs-xl); margin-bottom: var(--sp-3);">What it's not trying to be</h2>
+        <p style="color: var(--c-foam-dim); max-width: 62ch;">Driftline won't nag you, gamify your rest, or punish a broken streak. Achievements exist because noticing progress feels good, not because missing one should feel bad. If a day has no entries, that's just a day with no entries.</p>
+      </div>
+
+      <div class="card card-glass mt-6" data-reveal style="padding: var(--sp-7);">
+        <span class="eyebrow">Try it</span>
+        <h3 style="margin-top: var(--sp-3); font-size: var(--fs-lg);">Log your next hour, honestly.</h3>
+        <a href="dashboard.html" class="btn btn-primary mt-6" data-transition style="display:inline-flex;">Open the dashboard →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2026 Driftline. Released under the MIT License.</span>
+      <span>Built with HTML, CSS &amp; vanilla JS.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

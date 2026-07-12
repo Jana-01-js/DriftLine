@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0A1614"/>
+  <path d="M0 340c100-90 200 90 300 0s200-90 300 0 200 90 300 0 200-90 300 0" fill="none" stroke="#22423B" stroke-width="3"/>
+  <path d="M0 340c100-90 200 90 300 0s200-90 300 0 200 90 300 0 200-90 300 0" fill="none" stroke="#E2A33D" stroke-width="4" stroke-dasharray="14 10"/>
+  <circle cx="220" cy="300" r="7" fill="#4FA697"/>
+  <circle cx="520" cy="380" r="7" fill="#6E8CD6"/>
+  <circle cx="820" cy="290" r="7" fill="#E2603D"/>
+  <text x="90" y="200" font-family="Georgia, serif" font-size="72" fill="#EAF2ED">Driftline</text>
+  <text x="90" y="250" font-family="Arial, sans-serif" font-size="26" fill="#9FB6AE">Track the current of your attention</text>
+</svg>

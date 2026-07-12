@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics — Driftline</title>
+<meta name="description" content="Trends across flow, drift, and snag time — stacked bars, a flow-ratio trend line, and a distribution donut.">
+<meta name="theme-color" content="#0A1614">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="page-loader">
+  <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="24" stroke="var(--c-wake)" stroke-width="3" stroke-linecap="round"/></svg>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M3 16c4-6 8 6 12 0s8-6 12 0" stroke="var(--c-wake)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Driftline
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" data-transition>Home</a>
+      <a href="dashboard.html" data-transition>Dashboard</a>
+      <a href="analytics.html" class="active" data-transition>Analytics</a>
+      <a href="about.html" data-transition>About</a>
+      <a href="settings.html" data-transition>Settings</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-icon" data-action="toggle-theme" title="Toggle theme"><span data-theme-icon>☀</span></button>
+      <button class="btn-icon" data-action="open-palette" title="Command palette (⌘K)">⌘</button>
+      <button class="btn-icon nav-toggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" data-transition>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Overview
+      </a>
+      <a href="analytics.html" class="active" data-transition>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19h16M4 15l4-5 4 3 4-7 4 5"/></svg>
+        Analytics
+      </a>
+      <a href="settings.html" data-transition>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 01-4 0v-.09a1.7 1.7 0 00-1-1.55 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.55-1H3a2 2 0 010-4h.09a1.7 1.7 0 001.55-1 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34H9a1.7 1.7 0 001-1.55V3a2 2 0 014 0v.09a1.7 1.7 0 001 1.55 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87V9a1.7 1.7 0 001.55 1H21a2 2 0 010 4h-.09a1.7 1.7 0 00-1.55 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+  </aside>
+
+  <main class="app-main">
+    <div class="page-head" data-reveal>
+      <div>
+        <span class="eyebrow" id="analytics-total">Loading…</span>
+        <h1>Where the current went.</h1>
+      </div>
+      <div style="display:flex; gap: var(--sp-2);">
+        <button class="btn btn-ghost btn-sm" data-range="7">7 days</button>
+        <button class="btn btn-primary btn-sm" data-range="14">14 days</button>
+        <button class="btn btn-ghost btn-sm" data-range="30">30 days</button>
+      </div>
+    </div>
+
+    <div class="dash-cols" data-reveal="stagger">
+      <div class="card">
+        <h3 style="margin-bottom: var(--sp-2);">Minutes by state</h3>
+        <p style="color:var(--c-foam-dim); font-size:var(--fs-sm); margin-bottom:var(--sp-4);">Stacked daily totals — flow, drift, snag.</p>
+        <div class="chart-wrap"><canvas id="chart-bars" height="220"></canvas></div>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot" style="background:var(--c-flow)"></span> Flow</div>
+          <div class="legend-item"><span class="legend-dot" style="background:var(--c-drift)"></span> Drift</div>
+          <div class="legend-item"><span class="legend-dot" style="background:var(--c-snag)"></span> Snag</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom: var(--sp-2);">Distribution</h3>
+        <p style="color:var(--c-foam-dim); font-size:var(--fs-sm); margin-bottom:var(--sp-4);">Share of total time in range.</p>
+        <div class="chart-wrap" style="display:flex; justify-content:center;"><canvas id="chart-donut" width="180" height="180" style="width:180px; height:180px;"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card mt-6" data-reveal>
+      <h3 style="margin-bottom: var(--sp-2);">Flow ratio trend</h3>
+      <p style="color:var(--c-foam-dim); font-size:var(--fs-sm); margin-bottom:var(--sp-4);">Percentage of each day spent in flow.</p>
+      <div class="chart-wrap"><canvas id="chart-trend" height="180"></canvas></div>
+    </div>
+
+    <div class="card mt-6" data-reveal>
+      <div class="flex-between" style="margin-bottom: var(--sp-4);">
+        <h3>Entries in range</h3>
+      </div>
+      <div class="river" id="analytics-entries"></div>
+    </div>
+  </main>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

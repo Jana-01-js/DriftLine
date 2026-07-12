@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Driftline — Design Tokens
+   A tidal metaphor: your day is a current, attention drifts and returns.
+   ========================================================================== */
+
+:root {
+  /* ---- Color: dark (default) — "night tide" ---- */
+  --c-ink:        #0A1614;   /* base background */
+  --c-current:    #0F211E;   /* raised surface */
+  --c-current-2:  #15302B;   /* raised surface, elevated */
+  --c-line:       #22423B;   /* hairlines / borders */
+  --c-foam:       #EAF2ED;   /* primary text on dark */
+  --c-foam-dim:   #9FB6AE;   /* secondary text on dark */
+  --c-foam-faint: #6B857D;   /* tertiary / placeholder */
+
+  --c-wake:       #E2A33D;   /* amber — primary accent, "the wake" */
+  --c-wake-dim:   #a97a2c;
+  --c-flow:       #4FA697;   /* teal-green — positive / flow state */
+  --c-drift:      #6E8CD6;   /* soft blue — neutral / drift state */
+  --c-snag:       #E2603D;   /* coral — alert / snag state */
+
+  --c-surface-glass: rgba(234, 242, 237, 0.06);
+  --c-surface-glass-strong: rgba(234, 242, 237, 0.1);
+  --c-border-glass: rgba(234, 242, 237, 0.12);
+
+  /* ---- Type ---- */
+  --f-display: 'Fraunces', 'Iowan Old Style', 'Georgia', serif;
+  --f-body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  --fs-2xs: 0.6875rem;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: 1.875rem;
+  --fs-2xl: 2.75rem;
+  --fs-3xl: 4rem;
+  --fs-4xl: 5.5rem;
+
+  /* ---- Spacing (base 4px) ---- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.5rem;
+  --sp-9: 6.5rem;
+
+  /* ---- Shape / motion ---- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
+
+  --ease-tide: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-med: 360ms;
+  --dur-slow: 720ms;
+
+  --shadow-sm: 0 2px 10px rgba(0,0,0,0.25);
+  --shadow-md: 0 12px 40px rgba(0,0,0,0.35);
+  --shadow-glow-wake: 0 0 32px rgba(226,163,61,0.25);
+
+  --header-h: 76px;
+  --content-w: 1180px;
+}
+
+/* ---- Color: light — "shoreline" ---- */
+:root[data-theme="light"] {
+  --c-ink:        #F1F0E8;
+  --c-current:    #FFFFFF;
+  --c-current-2:  #FBFAF4;
+  --c-line:       #DCDACC;
+  --c-foam:       #14211E;
+  --c-foam-dim:   #4B5C56;
+  --c-foam-faint: #8B9A94;
+
+  --c-surface-glass: rgba(20, 33, 30, 0.04);
+  --c-surface-glass-strong: rgba(20, 33, 30, 0.07);
+  --c-border-glass: rgba(20, 33, 30, 0.1);
+
+  --shadow-sm: 0 2px 10px rgba(20,33,30,0.06);
+  --shadow-md: 0 12px 40px rgba(20,33,30,0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+    --dur-slow: 0ms;
+  }
+}

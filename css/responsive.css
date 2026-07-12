@@ -1,0 +1,35 @@
+/* ==========================================================================
+   Driftline — Responsive
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .dash-cols { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .wrap { padding: 0 var(--sp-5); }
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .hero h1 { font-size: var(--fs-3xl); }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .app-sidebar {
+    position: fixed; left: 0; top: 0; height: 100vh; z-index: 200;
+    transform: translateX(-100%); transition: transform var(--dur-med) var(--ease-tide);
+    background: var(--c-ink);
+  }
+  .app-sidebar.open { transform: translateX(0); box-shadow: var(--shadow-md); }
+  .app-main { padding: var(--sp-5); }
+  .footer-grid { flex-direction: column; }
+  .footer-cols { gap: var(--sp-6); }
+}
+
+@media (max-width: 560px) {
+  .hero h1 { font-size: var(--fs-2xl); }
+  .lede { font-size: var(--fs-md); }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .river-entry { grid-template-columns: 60px 1fr; }
+  .hero-cta .btn span.full { display: none; }
+  section { padding: var(--sp-7) 0; }
+}
